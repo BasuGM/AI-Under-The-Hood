@@ -1,0 +1,11 @@
+Build **AI Under the Hood** end to end. Read AI-Under-the-Hood-Overview.md for product scope, DESIGN-nerdwallet.md for visual direction and 3D-Guide.md for integration before editing. If the inputs are zipped, extract them first. Inspect the existing workspace and preserve unrelated work.
+
+**Visual polish is a primary acceptance criterion.** Spend real implementation time on spacing, padding, font selection and loading, type scale, line height, optical alignment, whitespace, responsive composition and animation timing. Match the supplied design system closely. Use the specified local font fallback if Gotham is unavailable. Make the white car feel grounded against the green hero with dimensional lighting, clean reflections, a subtle contact shadow and clear wheel silhouettes. Keep the interface editorial, precise and easy to read. Avoid generic dashboard cards, excessive rounding, decorative badges and gratuitous motion.
+
+Work in three passes and carry through implementation and QA.
+
+1. Run node check-rig.mjs. Load Car.glb using CarStage.tsx, car-rig.mjs and car-rig.d.mts. Compare with Car-preview.png. Keep build_car.py as editable source. Verify the actual WebGL model, group picking, camera fitting and reversible exploded view at 0%, 50% and 100% on desktop and phone. Improve the starter wherever needed. Preserve named groups. Do not substitute a static illustration for the working model.
+2. Implement every section and interaction in the overview. Coordinate selection, highlights, camera motion, captions and slider. Keep scrubbing immediate, transitions interruptible and reduced motion complete. Build deterministic, clearly labelled educational simulations. Check keyboard and touch alternatives.
+3. Perform a dedicated visual refinement pass. Capture and inspect screenshots at 360, 390, 768, 1024 and 1440px. Correct uneven padding, awkward wrapping, weak contrast, font mismatches, cramped controls, cropped geometry, overlapping annotations and abrupt motion. Retest after fixes. Check the loading state, fallback, performance, routes and reset paths. Run lint, typecheck, tests and production build.
+
+Deliver the working site, concise setup instructions, changed files, QA results and any unverified items. Do not stop at a plan. Do not claim visual or hardware checks you could not run.

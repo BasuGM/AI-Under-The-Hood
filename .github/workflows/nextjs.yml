@@ -1,0 +1,73 @@
+name: Next.js CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  verify:
+    name: Verify ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - target: origin root
+            base_path: ""
+          - target: Pages project path
+            base_path: /AI-Under-The-Hood
+    env:
+      NEXT_PUBLIC_BASE_PATH: ${{ matrix.base_path }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the car rig
+        run: node check-rig.mjs
+
+      - name: Run lint, type checks and unit tests
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: Cache Next.js build
+        uses: actions/cache@v5
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-ci-${{ matrix.target }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'components/**', 'lib/**', 'public/**', 'next.config.ts', 'tsconfig.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-ci-${{ matrix.target }}-${{ hashFiles('package-lock.json') }}-
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Verify export assets
+        run: |
+          test -f out/index.html
+          test -f out/models/Car.glb
+          test -f out/models/Car-preview.png
+          test -f out/fonts/Montserrat-Light.woff2
+          test -f out/fonts/Montserrat-Medium.woff2
+          test -f out/fonts/Montserrat-Bold.woff2
+          if [ -n "${{ matrix.base_path }}" ]; then
+            grep -q "${{ matrix.base_path }}" out/index.html
+          fi
